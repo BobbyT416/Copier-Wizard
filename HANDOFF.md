@@ -1,3 +1,19 @@
+## 10C. Weekly verified state review — 2026-11-27 (development only)
+
+- Verified pre-review HEAD: `05c29a77fa5b356d4ab4b2b98639d16b4ffb1b2b` (November 20 documentation update). Six documentation commits follow the latest application/test-code commit `0fbb41a4a83a02e8b6e95dda16803f8982fce92d` (October 21, M528 test wait refinement). No implementation progress in the inspected history since then.
+- Development HTML and JSON both report **Build 288**.
+- [November 20 CI run 44816043004](https://github.com/BobbyT416/Copier-Wizard/actions/runs/44816043004) completed successfully; inspected job steps confirm source/build/safety validation and Chromium Playwright smoke tests passed. Last passing application/test-code run remains [39596768798](https://github.com/BobbyT416/Copier-Wizard/actions/runs/39596768798), October 21. Prior logs reported 75 catalog entries; current test source covers identity safeguards, selected M527/M528 lookup, M776 variant-specific R&R, service reports before resolution and no-action cases. Selected automated coverage is not exhaustive manual validation.
+- Fresh HTML inspection confirms product input still binds oninput to productNumberInputChanged and onchange to productNumberSelectionChanged; M776 tests fill then press Tab. Immediate final-character verification without blur remains unproven.
+- Fresh read-only main inspection confirms root HTML 258 / JSON 257 and test HTML 290 / JSON 291. Repository-file evidence only; no live Build 288 preview or new hands-on acceptance test verified.
+
+### Risks and next action
+
+Prior reported CPMD missing-code/cross-family applicability gaps and source conflicts remain unresolved; no fresh PDF audit performed. M776 59.00.00 pickup assembly RM2-1393-000CN vs RM2-3908-000CN and E52645 30.01.46 SCB B5L47-67903 vs B5L47-67901 are carried-forward findings, not newly verified against manuals. Withhold disputed recommendations/R&R; distinguish indexed entries from applicable extracted procedures and genuine no-action cases. Identity is not repair readiness.
+
+Prioritize an implementation session on development: immediate recognized product-number verification without blur or additional selectors, infer type/family/model and show Machine Verified; preserve readiness gates. Add regression tests for final-character typing, partial/unknown input, clearing/changing input, mismatched selection and readiness. Bump HTML/JSON together and require passing CI; then audit CPMD applicability and exact-model procedures. This review changes HANDOFF.md only; no main, production or test-site edits.
+
+---
+
 ## 10B. Weekly verified state review — 2026-11-20 (development only)
 
 **Scope:** Fresh GitHub reads of the `development` branch HEAD and recent commits, `index.html`, `version.json`, `tests/smoke-test.cjs`, the CI workflow and latest completed CI job steps, plus repository copies of root and `test/` HTML/version files on `main`. **This review changes only `development/HANDOFF.md`; no application code, `main`, production, or test-site file is changed.**
