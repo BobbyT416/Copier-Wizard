@@ -1,3 +1,18 @@
+## 10D. Weekly verified state review — 2026-12-04 (development only)
+
+- Pre-review development HEAD: `ccac5c3b081325e2d7871b252bd35832ac2d3daa` (November 27; commit file list confirms HANDOFF.md only). Seven documentation commits follow the latest application/test-code commit `0fbb41a4a83a02e8b6e95dda16803f8982fce92d` (October 21, M528 browser-test wait refinement). No application/test-code progress for 44 calendar days. Development HTML and JSON both report **Build 288**.
+- [November 27 CI run 46067280651](https://github.com/BobbyT416/Copier-Wizard/actions/runs/46067280651) completed successfully for the pre-review HEAD. Inspected validate-job steps confirm HTML/JavaScript/build/safety validation and Chromium Playwright smoke tests passed. Last passing application/test-code run remains [39596768798](https://github.com/BobbyT416/Copier-Wizard/actions/runs/39596768798), October 21. Prior logs reported 75 catalog entries; selected automated coverage is not exhaustive manual validation.
+- Fresh source inspection confirms productNumberInputChanged only updates the hint; productNumberSelectionChanged clears prior verification and performs exact catalog matching. The product input binds these to input and change respectively; browser tests fill and press Tab. Immediate final-character verification without blur is not implemented by the inspected input handler. Also test invalidation of an already verified identity as soon as the product is edited, not merely on blur; this is a source-derived risk, not a reproduced browser failure.
+- Read-only repository inspection confirms main root HTML 258 / JSON 257 and test HTML 290 / JSON 291. No live Build 288 preview or new hands-on acceptance testing verified. Do not equate repository markers with deployed browser content.
+
+### Open risks and next action
+
+Prior CPMD missing-code and cross-family applicability concerns remain unresolved; no fresh PDF audit performed. Previously documented M776 59.00.00 pickup assembly RM2-1393-000CN vs RM2-3908-000CN and E52645 30.01.46 SCB B5L47-67903 vs B5L47-67901 conflicts are carried forward, not newly verified against manuals. Withhold disputed recommendations/R&R; distinguish indexed records from applicable extracted procedures and genuine no-action cases. Identity is not repair readiness.
+
+Next implementation session on development: make complete recognized product input immediately infer type/family/model and show Machine Verified without blur or additional required selectors. Invalidate stale verification immediately on edit, distinguish auto-inferred selectors from explicit conflicting manual choices, avoid duplicate verification on subsequent change events, and preserve readiness gates. Add Playwright regressions for last-character typing without blur, partial/unknown input, clearing/changing a verified product, mismatched manual selection, and supported versus identity-only models. Bump HTML/JSON together and require passing CI; then audit CPMD applicability and exact-model procedures. This review is documentation only; no main, production or test-site edits. Weekly green CI does not substitute for implementation progress.
+
+---
+
 ## 10C. Weekly verified state review — 2026-11-27 (development only)
 
 - Verified pre-review HEAD: `05c29a77fa5b356d4ab4b2b98639d16b4ffb1b2b` (November 20 documentation update). Six documentation commits follow the latest application/test-code commit `0fbb41a4a83a02e8b6e95dda16803f8982fce92d` (October 21, M528 test wait refinement). No implementation progress in the inspected history since then.
